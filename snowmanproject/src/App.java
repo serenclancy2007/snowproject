@@ -6,6 +6,15 @@ import javax.swing.JFrame;
 import java.awt.Color;
 import java.awt.GridLayout;
 
+/*
+one class per file 
+clean / elegant 
+*/
+
+//inheritance 
+//look at chess example on the slides 
+
+
 
 public class App extends JFrame {
     private static final int WIDTH = 5;
@@ -34,7 +43,8 @@ public class App extends JFrame {
     private static final int GRID_SNOWMANRED = 9;
     private static final int GRID_SNOWMANSTACK = 10;
     private static final int GRID_SNOWMANYELLOW = 11;
-
+    private int selected = -1;
+    
 
 
 public App (){
@@ -78,7 +88,26 @@ private void setUpGrid(){
             JButton button = new JButton();
             String label = getLabel(model[row][col]);
             button.setText(label);
-            button.addActionListener(e -> {System.out.println("click");});
+            final int rowF = row;
+            final int colF = col;
+            final int iconF = model [row][col];
+            button.addActionListener(e -> {
+                System.out.println("click");
+                if(iconF != GRID_EMPTY){
+
+                    int clicked = (rowF * WIDTH) + colF;
+                        if( clicked == selected){
+                            selected = -1;
+                            JButton b = (JButton) e.getSource();
+                            b.setBorder(BorderFactory.createLineBorder (Color.cyan));
+                        }
+                        else if (selected == -1){
+                            selected = clicked;
+                            JButton b = (JButton) e.getSource();
+                            b.setBorder(BorderFactory.createLineBorder (Color.green));
+                            }
+                }
+            });
             button.setOpaque(true);
             button.setBorder(BorderFactory.createLineBorder (Color.cyan));
             add(button);
